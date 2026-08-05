@@ -46,4 +46,7 @@ vim.keymap.set('n', '<leader>d<CR>', ':lua require("neogen").generate()<CR>', { 
 vim.keymap.set('n', '<F4>', ':let @+ = expand("%:p")<CR>', { desc = 'Copy full path of current buffer to clipboard' })
 vim.keymap.set('n', '<leader>nh', ':Gitsigns next_hunk<CR>', { desc = 'Gitsigns [N]ext_[H]unk' })
 vim.keymap.set('n', '<leader>ph', ':Gitsigns prev_hunk<CR>', { desc = 'Gitsigns [P]rev_[H]unk' })
+vim.keymap.set('n', '<leader>th', function()
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = 'Toggle Inlay Hints' })
 vim.keymap.set('n', '<leader>vh', ':Gitsigns preview_hunk<CR>', { desc = 'Gitsigns pre[V]iew [H]unk' })
