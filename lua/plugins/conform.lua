@@ -13,6 +13,7 @@ return { -- Autoformat
       python = { 'ruff_format' },
       cmake = { 'cmake_format' },
       json = { 'dprint' },
+      yaml = { 'yamlfix' },
       -- Conform can also run multiple formatters sequentially
       -- python = { "isort", "black" },
       --
