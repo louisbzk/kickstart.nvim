@@ -43,9 +43,32 @@ return {
   opts = {
     adapters = {
       http = {
-        vertex_gemini = function()
+        opts = {
+          -- Switch immediately with `ga` instead of opening a second model-picker menu
+          show_model_choices = false,
+        },
+        vertex_fast = function()
           local vertex_gemini = require 'codecompanion.adapters.http.vertex-gemini'
           return require('codecompanion.adapters').extend(vertex_gemini, {
+            name = 'vertex_fast',
+            formatted_name = 'Vertex AI (Hydrogen)',
+            env = {
+              project_id = vim.env.GOOGLE_CLOUD_PROJECT,
+              region = 'global',
+            },
+            schema = {
+              model = {
+                default = 'gemini-4-hydrogen',
+                choices = { 'gemini-4-hydrogen' },
+              },
+            },
+          })
+        end,
+        vertex_deep = function()
+          local vertex_gemini = require 'codecompanion.adapters.http.vertex-gemini'
+          return require('codecompanion.adapters').extend(vertex_gemini, {
+            name = 'vertex_deep',
+            formatted_name = 'Vertex AI (Carbon)',
             env = {
               project_id = vim.env.GOOGLE_CLOUD_PROJECT,
               region = 'global',
@@ -53,6 +76,10 @@ return {
             schema = {
               model = {
                 default = 'gemini-4-carbon',
+                choices = { 'gemini-4-carbon' },
+              },
+              reasoning_effort = {
+                default = 'high',
               },
             },
           })
@@ -61,7 +88,7 @@ return {
     },
     interactions = {
       chat = {
-        adapter = 'vertex_gemini',
+        adapter = 'vertex_fast',
         tools = {
           ['cmd_runner'] = {
             opts = {
@@ -93,7 +120,7 @@ return {
           },
         },
       },
-      inline = { adapter = 'vertex_gemini' },
+      inline = { adapter = 'vertex_fast' },
     },
     extensions = {
       spinner = {
