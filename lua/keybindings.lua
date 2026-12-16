@@ -56,3 +56,4 @@ vim.keymap.set({ 'n', 'v' }, '<leader>ac', ':CodeCompanionChat Toggle<CR>', { si
 vim.keymap.set({ 'n', 'v' }, '<leader>aa', ':CodeCompanionActions<CR>', { silent = true, desc = 'Open [A]I [A]ctions' })
 vim.keymap.set({ 'n', 'v' }, '<leader>ai', ':CodeCompanion<CR>', { silent = true, desc = 'Open [A]I [I]nline prompt' })
 vim.keymap.set('v', '<leader>ad', ':CodeCompanionChat Add<CR>', { silent = true, desc = '[A]dd selection to AI [C]hat' })
+vim.keymap.set({ 'n', 'v' }, '<leader>ar', ':CodeCompanionCodeReview<CR>', { silent = true, desc = '[A]i code [R]eview mode' })
